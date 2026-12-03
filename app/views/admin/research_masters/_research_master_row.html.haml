@@ -50,8 +50,8 @@
   %td.actions
     .btn-group#actions-container
       .large_tooltip_wrapper{ title: "New Notification", data: { toggle: "tooltip" } }
-        = link_to new_notifications_path(research_master_id: research_master.id), class: 'btn btn-info', remote: true do
-          %span.glyphicon.glyphicon-envelope
+        = link_to new_notifications_path(research_master_id: research_master.id), class: 'btn btn-info', remote: true, title: 'Notification Button', aria: { label: 'Notification Button' } do
+          %span.glyphicon.glyphicon-envelope{ aria: { hidden: 'true' } }
       .large_tooltip_wrapper{title: (cannot?(:update, research_master) ? "RMID can not be edited because you do not have rights" : "Edit Research Master"), data: {toggle: "tooltip"}}
         = link_to edit_research_master_path(research_master), class: [("btn btn-warning edit-#{research_master.id}"), ('disabled' if cannot?(:update, research_master) )], remote: true do
           %span.glyphicon.glyphicon-edit
