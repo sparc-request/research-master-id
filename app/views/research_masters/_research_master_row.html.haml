@@ -55,8 +55,8 @@
         %span.glyphicon.glyphicon-envelope
   %td
     .large_tooltip_wrapper{title: (cannot?(:update, research_master) ? "RMID can not be edited because you do not have rights" : "Edit Research Master"), data: {toggle: "tooltip"}}
-      = link_to edit_research_master_path(research_master), class: [("btn btn-warning edit-#{research_master.id}"), ('disabled' if cannot?(:update, research_master) )], remote: true do
-        %span.glyphicon.glyphicon-edit
+      = link_to edit_research_master_path(research_master), class: [("btn btn-warning edit-#{research_master.id}"), ('disabled' if cannot?(:update, research_master) )], remote: true, aria: { label: 'Edit Button' } do
+        %span.glyphicon.glyphicon-edit{ aria: { hidden: 'true' } }
   %td
     .btn-group
       .large_tooltip_wrapper{title: (cannot?(:destroy, research_master) ? "RMID can not be removed because you do not have rights, or it has been associated with protocols" : "Remove Research Master"), data: {toggle: "tooltip"}}
