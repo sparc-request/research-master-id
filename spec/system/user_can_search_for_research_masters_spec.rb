@@ -27,9 +27,9 @@ RSpec.describe 'Research Master Search', type: :system, js: true do
 
   before do
     create_and_sign_in_user
-    
+
     # Trigger the let block now that the user exists in the test database
-    research_master 
+    research_master
     visit root_path
   end
 
@@ -37,8 +37,8 @@ RSpec.describe 'Research Master Search', type: :system, js: true do
     fill_in 'q_short_title_cont', with: 'Some Absolute Nonsense'
     find('form#research_master_search input.btn.btn-success').click
 
-    # Capybara natively waits for the AJAX response to remove this content
-    expect(page).not_to have_content(research_master.short_title)
+    # Capybara retries until the row is gone from the results table
+    expect(page).to have_no_css("#research_master_#{research_master.id}")
   end
 
   it 'shows the searched for rmid' do
