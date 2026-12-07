@@ -336,7 +336,6 @@ GEM
     responders (3.1.1)
       actionpack (>= 5.2)
       railties (>= 5.2)
-    rexml (3.2.6)
     rspec-core (3.13.6)
       rspec-support (~> 3.13.0)
     rspec-expectations (3.13.5)
@@ -356,7 +355,7 @@ GEM
     rspec-support (3.13.7)
     ruby_parser (3.13.1)
       sexp_processor (~> 4.9)
-    rubyzip (2.3.2)
+    rubyzip (3.7.1)
     sass-rails (6.0.0)
       sassc-rails (~> 2.1, >= 2.1.1)
     sassc (2.0.1)
@@ -370,9 +369,10 @@ GEM
       tilt
     sdoc (2.6.5)
       rdoc (>= 5.0)
-    selenium-webdriver (4.9.0)
-      rexml (~> 3.2, >= 3.2.5)
-      rubyzip (>= 1.2.2, < 3.0)
+    selenium-webdriver (4.54.0)
+      base64 (~> 0.2)
+      logger (~> 1.4)
+      rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
     sexp_processor (4.12.1)
     shoulda-matchers (4.5.1)
@@ -412,7 +412,7 @@ GEM
       activemodel (>= 6.0.0)
       bindex (>= 0.4.0)
       railties (>= 6.0.0)
-    websocket (1.2.9)
+    websocket (1.2.11)
     websocket-driver (0.8.2)
       base64
       websocket-extensions (>= 0.1.0)
@@ -475,7 +475,7 @@ DEPENDENCIES
   sanitized_data!
   sass-rails (~> 6.0)
   sdoc
-  selenium-webdriver (~> 4.9.0)
+  selenium-webdriver (~> 4.20)
   shoulda-matchers (~> 4.0)
   site_prism
   slack-notifier (~> 2.4)
